@@ -1,0 +1,8 @@
+{"id": "clasifica-politica", "ruta": "/clasificar", "entrada": {"mensaje": "¿Cuál es el plazo para devolver una licuadora?"}, "esperado": {"campos": {"intencion": "politica", "sentimiento": "neutro", "urgencia": "baja"}}}
+{"id": "clasifica-molestia", "ruta": "/clasificar", "entrada": {"mensaje": "¡Esto es inaceptable! Necesito una solución urgente."}, "esperado": {"campos": {"intencion": "reclamo", "sentimiento": "negativo", "urgencia": "alta"}}}
+{"id": "pregunta-garantia", "ruta": "/preguntar", "entrada": {"pregunta": "¿Qué garantía tienen los productos reacondicionados?"}, "esperado": {"contiene": "6 meses", "fuente": "garantias#Productos reacondicionados"}}
+{"id": "pregunta-sin-respuesta", "ruta": "/preguntar", "entrada": {"pregunta": "¿Tienen locales en Cartagena?"}, "esperado": {"campos": {"fuentes": []}}}
+{"id": "agente-pedido", "ruta": "/agente", "entrada": {"mensaje": "¿Dónde está mi pedido VT-1001?"}, "esperado": {"campos": {"pasos": ["consultar_pedido"]}, "contiene": "en camino"}}
+{"id": "agente-reclamo", "ruta": "/agente", "entrada": {"mensaje": "Mi pedido VT-1002 llegó roto"}, "esperado": {"campos": {"pasos": ["consultar_pedido", "crear_ticket"]}}}
+{"id": "caso-politica", "ruta": "/caso", "entrada": {"mensaje": "¿Puedo pagar en cuotas?"}, "esperado": {"campos": {"ruta": "rag", "pasos": []}, "contiene": "12 cuotas", "fuente": "pagos#Cuotas"}}
+{"id": "caso-delicado", "ruta": "/caso", "entrada": {"mensaje": "Es una estafa, mi pedido VT-1002 no funciona y es urgente"}, "esperado": {"campos": {"ruta": "humano", "pasos": ["crear_ticket"], "fuentes": []}}}
